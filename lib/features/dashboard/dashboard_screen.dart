@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+import '../../app/navigation.dart';
 import '../../app/preferences.dart';
 import '../../app/providers.dart';
 import '../../app/shell.dart';
@@ -10,6 +11,7 @@ import '../../domain/models.dart';
 import '../../widgets/status_labels.dart';
 import '../activity/activity_controller.dart';
 import '../activity/activity_row.dart';
+import '../card/card_screen.dart';
 import 'dashboard_controller.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -78,8 +80,7 @@ class _Content extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final now = ref.watch(clockProvider)();
     final wallet = ref.watch(preferencesProvider.select((p) => p.wallet));
-    void openCard() =>
-        ref.read(shellTabProvider.notifier).state = ShellTab.cards;
+    void openCard() => pushPage<void>(context, const CardScreen(pushed: true));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

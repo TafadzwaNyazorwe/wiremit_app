@@ -24,3 +24,11 @@ Pale green	#EAF8EA l am going to use this on balance card, icon circles
 
 - 2026-12-14: If a refresh fails, the old figures stay with a warning.
 
+- 2026-12-14: Private pages block screenshots. Cost: reviewers cannot capture them, so a debug switch allows it.
+
+- 2026-12-14: Held permission handler at 12. Version 13 needs a newer Android build plugin than this Flutter creates.
+
+
+
+
+

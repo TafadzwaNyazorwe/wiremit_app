@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/device_services.dart';
 import '../core/key_value_store.dart';
 import '../data/mock_repositories.dart';
 import '../data/repositories.dart';
@@ -25,3 +26,15 @@ final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
     clock: ref.watch(clockProvider),
   );
 });
+
+final cardRepositoryProvider = Provider<CardRepository>(
+  (ref) => const MockCardRepository(),
+);
+
+final authenticatorProvider = Provider<DeviceAuthenticator>(
+  (ref) => LocalDeviceAuthenticator(),
+);
+
+final screenPrivacyProvider = Provider<ScreenPrivacy>(
+  (ref) => const PlatformScreenPrivacy(),
+);
