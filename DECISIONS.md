@@ -36,3 +36,5 @@ Pale green	#EAF8EA l am going to use this on balance card, icon circles
 - 2026-12-14: Photos are encrypted, and deleted on submit, on leaving, and when the app next starts.
 
 
+- 2026-12-14: The selfie check waits for a Start button, so the time limit does not run while people get ready.
+- 2026-12-14: Submit stays grey until consent is ticked. The wireframe showed it active.

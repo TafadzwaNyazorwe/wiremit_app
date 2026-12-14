@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+import '../../app/shell.dart';
 import '../../widgets/app_page.dart';
 import '../../widgets/protected_screen.dart';
 import 'document_step.dart';
 import 'identity_controller.dart';
+import 'liveness_step.dart';
+import 'review_step.dart';
 
 class IdentityFlowScreen extends ConsumerWidget {
   const IdentityFlowScreen({super.key});
@@ -62,7 +65,10 @@ class IdentityFlowScreen extends ConsumerWidget {
             switchInCurve: WmMotion.curve,
             child: switch (step) {
               IdentityStep.document => DocumentStep(onLeave: leave),
-              _ => _NextStep(onLeave: leave),
+              IdentityStep.liveness => LivenessStep(onLeave: leave),
+              IdentityStep.livenessFailed => LivenessFailedStep(onLeave: leave),
+              IdentityStep.review => ReviewStep(onLeave: leave),
+              IdentityStep.submitted => const _SubmittedStep(),
             },
           ),
         ),
@@ -71,22 +77,44 @@ class IdentityFlowScreen extends ConsumerWidget {
   }
 }
 
-class _NextStep extends StatelessWidget {
-  const _NextStep({required this.onLeave});
-
-  final VoidCallback onLeave;
+class _SubmittedStep extends ConsumerWidget {
+  const _SubmittedStep();
 
   @override
-  Widget build(BuildContext context) => AppPage(
-    title: 'Selfie check',
-    onClose: onLeave,
-    centered: true,
-    children: const [
-      WmMessage(
-        icon: WmIcons.face,
-        title: 'Document saved',
-        body: 'The selfie check is built in the next stage.',
-      ),
-    ],
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    return AppPage(
+      title: 'Verify identity',
+      centered: true,
+      bottom: [
+        WmButton.primary(
+          label: 'Back to home',
+          onPressed: () {
+            ref.read(shellTabProvider.notifier).state = ShellTab.home;
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          },
+        ),
+      ],
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: const WmMessage(
+            icon: WmIcons.check,
+            tone: WmTone.success,
+            title: 'Photos sent',
+            body:
+                'We are checking them now. Your card keeps working while you '
+                'wait, and the home screen shows the result.',
+          ),
+        ),
+        const SizedBox(height: WmSpace.xl),
+        const WmSurface(
+          child: WmListRow(
+            title: 'Deleted from this phone',
+            subtitle: 'Both photos and the key that locked them are gone',
+            leading: WmIcon(WmIcons.lock),
+          ),
+        ),
+      ],
+    );
+  }
 }
