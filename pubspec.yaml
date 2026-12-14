@@ -10,6 +10,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_riverpod: ^2.6.1
+  flutter_secure_storage: ^11.2.0
   wm_ui:
     path: packages/wm_ui
 

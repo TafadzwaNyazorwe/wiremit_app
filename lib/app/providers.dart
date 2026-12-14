@@ -1,0 +1,27 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/key_value_store.dart';
+import '../data/mock_repositories.dart';
+import '../data/repositories.dart';
+import 'debug_settings.dart';
+
+final keyValueStoreProvider = Provider<KeyValueStore>(
+  (ref) => const SecureKeyValueStore(),
+);
+
+final assetBundleProvider = Provider<AssetBundle>((ref) => rootBundle);
+
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
+  final debug = ref.watch(
+    debugSettingsProvider.select((s) => (s.dashboardFails, s.emptyActivity)),
+  );
+  return MockDashboardRepository(
+    shouldFail: debug.$1,
+    emptyActivity: debug.$2,
+    bundle: ref.watch(assetBundleProvider),
+    clock: ref.watch(clockProvider),
+  );
+});

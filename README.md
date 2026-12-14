@@ -8,3 +8,5 @@ A Flutter app for Android, built in stages. The finished app will have a home da
  White on the brand green has a contrast of only 2.1:1, so button text is navy (7.5:1). 
  Green text on cream would be 2.0:1, so links use a darker green, `#1B7430` (5.5:1).
 
+Navigation widget was taken from https://m3.material.io/components/navigation-bar/overview, it was a quick move instead of manually code the entire bottom navigation bar. Changes were made to suit the design.
+
