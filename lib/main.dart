@@ -20,46 +20,44 @@ class PreviewPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.wm.colors;
-    final text = context.wm.text;
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(WmSpace.screen),
           children: [
-            Text('Display', style: text.display),
-            Text('Title', style: text.title),
-            Text('Heading', style: text.heading),
-            Text('Body', style: text.body),
-            Text('Caption', style: text.caption),
-            const SizedBox(height: WmSpace.xl),
-            for (final (name, color) in [
-              ('primary', colors.primary),
-              ('primaryInk', colors.primaryInk),
-              ('primarySoft', colors.primarySoft),
-              ('surface', colors.surface),
-              ('textPrimary', colors.textPrimary),
-              ('warning', colors.warning),
-              ('error', colors.error),
-            ])
-              Padding(
-                padding: const EdgeInsets.only(bottom: WmSpace.sm),
-                child: Row(
-                  children: [
-                    Container(
-                      width: WmSize.touch,
-                      height: WmSize.touch,
-                      decoration: BoxDecoration(
-                        color: color,
-                        borderRadius: WmRadius.input,
-                        border: Border.all(color: colors.border),
-                      ),
-                    ),
-                    const SizedBox(width: WmSpace.md),
-                    Text(name, style: text.body),
-                  ],
-                ),
-              ),
+            const WmAvatar(initials: 'RM'),
+            const SizedBox(height: WmSpace.lg),
+            WmSurface(
+              child: WmAmount('USD 1,240.50', style: context.wm.text.display),
+            ),
+            const SizedBox(height: WmSpace.lg),
+            const Wrap(
+              spacing: WmSpace.sm,
+              runSpacing: WmSpace.sm,
+              children: [
+                WmStatusChip(label: 'Paid', tone: WmTone.success),
+                WmStatusChip(label: 'Pending', tone: WmTone.warning),
+                WmStatusChip(label: 'Failed', tone: WmTone.error),
+              ],
+            ),
+            const SizedBox(height: WmSpace.lg),
+            WmButton.primary(
+              label: 'Primary',
+              onPressed: () => debugPrint('Primary tapped'),
+            ),
+            const SizedBox(height: WmSpace.sm),
+            WmButton.secondary(
+              label: 'Secondary',
+              onPressed: () => debugPrint('Secondary tapped'),
+            ),
+            const SizedBox(height: WmSpace.sm),
+            const WmButton.primary(label: 'Disabled', onPressed: null),
+            const SizedBox(height: WmSpace.lg),
+            Wrap(
+              spacing: WmSpace.lg,
+              runSpacing: WmSpace.lg,
+              children: [for (final icon in WmIcons.values) WmIcon(icon)],
+            ),
           ],
         ),
       ),
