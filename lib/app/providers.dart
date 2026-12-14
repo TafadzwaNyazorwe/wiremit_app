@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/device_services.dart';
 import '../core/key_value_store.dart';
+import '../core/wallet_platform.dart';
 import '../data/mock_repositories.dart';
 import '../data/repositories.dart';
 import 'debug_settings.dart';
@@ -31,10 +33,22 @@ final cardRepositoryProvider = Provider<CardRepository>(
   (ref) => const MockCardRepository(),
 );
 
+final walletRepositoryProvider = Provider<WalletRepository>(
+  (ref) => MockWalletRepository(
+    eligible: !ref.watch(
+      debugSettingsProvider.select((s) => s.cardNotEligible),
+    ),
+  ),
+);
+
 final authenticatorProvider = Provider<DeviceAuthenticator>(
   (ref) => LocalDeviceAuthenticator(),
 );
 
 final screenPrivacyProvider = Provider<ScreenPrivacy>(
   (ref) => const PlatformScreenPrivacy(),
+);
+
+final walletPlatformProvider = Provider<WalletPlatform>(
+  (ref) => WalletPlatform.of(defaultTargetPlatform),
 );

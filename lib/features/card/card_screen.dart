@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+import '../../app/navigation.dart';
 import '../../app/preferences.dart';
+import '../../app/providers.dart';
 import '../../core/formatters.dart';
 import '../../domain/models.dart';
 import '../../widgets/protected_screen.dart';
 import '../dashboard/dashboard_controller.dart';
+import '../wallet/wallet_flow_screen.dart';
 import 'card_controller.dart';
 
 class CardScreen extends ConsumerWidget {
@@ -195,6 +198,12 @@ class _CardContentState extends ConsumerState<_CardContent> {
           ),
         ],
         const SizedBox(height: WmSpace.lg),
+        _WalletSection(
+          customer: widget.customer,
+          card: card,
+          frozen: controls.frozen,
+        ),
+        const SizedBox(height: WmSpace.lg),
         const WmSectionHeader(title: 'Card settings'),
         WmListRow(
           title: 'Status',
@@ -258,6 +267,66 @@ class _CardContentState extends ConsumerState<_CardContent> {
           label: 'Close',
           onPressed: () => Navigator.of(context).pop(),
         ),
+      ],
+    );
+  }
+}
+
+class _WalletSection extends ConsumerWidget {
+  const _WalletSection({
+    required this.customer,
+    required this.card,
+    required this.frozen,
+  });
+
+  final Customer customer;
+  final PaymentCard card;
+  final bool frozen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final platform = ref.watch(walletPlatformProvider);
+    final added =
+        ref.watch(preferencesProvider.select((p) => p.wallet)) ==
+        WalletStatus.added;
+    if (added) {
+      return WmSurface(
+        child: Row(
+          children: [
+            const WmWalletGlyph(),
+            const SizedBox(width: WmSpace.md),
+            Expanded(
+              child: Text(
+                'In ${platform.name}',
+                style: context.wm.text.body.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            WmIcon(WmIcons.check, color: context.wm.colors.success),
+          ],
+        ),
+      );
+    }
+    return Column(
+      children: [
+        WmWalletButton(
+          brand: platform.brand,
+          onPressed: frozen
+              ? null
+              : () => pushPage<void>(
+                  context,
+                  WalletFlowScreen(customer: customer, card: card),
+                ),
+        ),
+        if (frozen) ...[
+          const SizedBox(height: WmSpace.sm),
+          Text(
+            'Unfreeze your card to add it to ${platform.name}',
+            textAlign: TextAlign.center,
+            style: context.wm.text.caption,
+          ),
+        ],
       ],
     );
   }

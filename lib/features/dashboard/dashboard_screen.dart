@@ -80,6 +80,7 @@ class _Content extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final now = ref.watch(clockProvider)();
     final wallet = ref.watch(preferencesProvider.select((p) => p.wallet));
+    final walletName = ref.watch(walletPlatformProvider).name;
     void openCard() => pushPage<void>(context, const CardScreen(pushed: true));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -110,7 +111,7 @@ class _Content extends ConsumerWidget {
         WmCardTile(
           title: data.card.product,
           subtitle: Formatters.shortMasked(data.card.last4),
-          status: WalletStatusChip(status: wallet, walletName: 'Google Wallet'),
+          status: WalletStatusChip(status: wallet, walletName: walletName),
           onTap: openCard,
         ),
         const SizedBox(height: WmSpace.sm),

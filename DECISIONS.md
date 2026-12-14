@@ -28,7 +28,7 @@ Pale green	#EAF8EA l am going to use this on balance card, icon circles
 
 - 2026-12-14: Held permission handler at 12. Version 13 needs a newer Android build plugin than this Flutter creates.
 
-
+- 2026-12-14: The terms link is its own button, so nobody ticks the box by mistake while trying to read them.
 
 
 
