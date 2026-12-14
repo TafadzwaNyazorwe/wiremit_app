@@ -8,3 +8,5 @@ Dark green	#1B7430 l am going to use this on links and green icons
 
 I decided to test on android emulator only as l dont have a Macbook or a mac virtual machine.
 
+Kept the Google Wallet mark drawn in code as a stand-in. It must be replaced with Google's official button before release.
+
