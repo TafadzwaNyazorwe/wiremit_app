@@ -31,4 +31,8 @@ Pale green	#EAF8EA l am going to use this on balance card, icon circles
 - 2026-12-14: The terms link is its own button, so nobody ticks the box by mistake while trying to read them.
 
 
+- 2026-12-14: Liveness passes by itself. There is no face detection, which the brief allows. A real detector replaces one function.
+
+- 2026-12-14: Photos are encrypted, and deleted on submit, on leaving, and when the app next starts.
+
 

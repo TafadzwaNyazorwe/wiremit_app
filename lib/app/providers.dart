@@ -2,8 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/capture_device.dart';
 import '../core/device_services.dart';
+import '../core/document_picker.dart';
 import '../core/key_value_store.dart';
+import '../core/secure_capture_store.dart';
 import '../core/wallet_platform.dart';
 import '../data/mock_repositories.dart';
 import '../data/repositories.dart';
@@ -41,13 +44,40 @@ final walletRepositoryProvider = Provider<WalletRepository>(
   ),
 );
 
+final identityRepositoryProvider = Provider<IdentityRepository>(
+  (ref) => MockIdentityRepository(
+    shouldFail: ref.watch(
+      debugSettingsProvider.select((s) => s.submissionFails),
+    ),
+  ),
+);
+
+final captureStoreProvider = Provider<CaptureStore>(
+  (ref) => EncryptedCaptureStore(ref.watch(keyValueStoreProvider)),
+);
+
 final authenticatorProvider = Provider<DeviceAuthenticator>(
   (ref) => LocalDeviceAuthenticator(),
+);
+
+final cameraPermissionProvider = Provider<CameraPermission>(
+  (ref) => const DeviceCameraPermission(),
 );
 
 final screenPrivacyProvider = Provider<ScreenPrivacy>(
   (ref) => const PlatformScreenPrivacy(),
 );
+
+final documentPickerProvider = Provider<DocumentPicker>(
+  (ref) => const DeviceDocumentPicker(),
+);
+
+final captureDeviceFactoryProvider = Provider<CaptureDevice Function()>((ref) {
+  final simulate = ref.watch(
+    debugSettingsProvider.select((s) => s.simulateCamera),
+  );
+  return simulate ? SimulatedCaptureDevice.new : PluginCaptureDevice.new;
+});
 
 final walletPlatformProvider = Provider<WalletPlatform>(
   (ref) => WalletPlatform.of(defaultTargetPlatform),
