@@ -12,6 +12,7 @@ import '../../widgets/status_labels.dart';
 import '../activity/activity_controller.dart';
 import '../activity/activity_row.dart';
 import '../card/card_screen.dart';
+import '../identity/identity_flow_screen.dart';
 import 'dashboard_controller.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -245,14 +246,14 @@ class _IdentityBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return switch (ref.watch(preferencesProvider.select((p) => p.identity))) {
-      IdentityStatus.notStarted => const WmBanner(
+      IdentityStatus.notStarted => WmBanner(
         icon: WmIcons.shield,
         tone: WmTone.neutral,
         message: 'Verify your identity to raise your card limits',
         action: WmButton.text(
           label: 'Start',
           semanticLabel: 'Start identity check',
-          onPressed: null,
+          onPressed: () => pushPage<void>(context, const IdentityFlowScreen()),
         ),
       ),
       IdentityStatus.inReview => const WmBanner(

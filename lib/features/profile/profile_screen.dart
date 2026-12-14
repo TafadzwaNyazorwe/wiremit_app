@@ -5,9 +5,11 @@ import 'package:wm_ui/wm_ui.dart';
 import '../../app/navigation.dart';
 import '../../app/preferences.dart';
 import '../../core/formatters.dart';
+import '../../domain/models.dart';
 import '../../widgets/status_labels.dart';
 import '../dashboard/dashboard_controller.dart';
 import '../gallery/gallery_screen.dart';
+import '../identity/identity_flow_screen.dart';
 import 'debug_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -19,6 +21,7 @@ class ProfileScreen extends ConsumerWidget {
     final customer = ref.watch(
       dashboardProvider.select((s) => s.data?.customer),
     );
+    final canVerify = preferences.identity == IdentityStatus.notStarted;
     return ListView(
       padding: const EdgeInsets.only(bottom: WmSpace.xl),
       children: [
@@ -40,6 +43,10 @@ class ProfileScreen extends ConsumerWidget {
                 title: 'Identity',
                 leading: const WmIcon(WmIcons.shield),
                 trailing: IdentityStatusChip(preferences.identity),
+                showChevron: canVerify,
+                onTap: canVerify
+                    ? () => pushPage<void>(context, const IdentityFlowScreen())
+                    : null,
               ),
               const SizedBox(height: WmSpace.lg),
               const WmSectionHeader(title: 'Appearance'),
