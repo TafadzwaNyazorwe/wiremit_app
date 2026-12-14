@@ -1,0 +1,20 @@
+{
+  "customer": {
+    "id": "cus_rudo",
+    "first_name": "Rudo",
+    "last_name": "Moyo",
+    "phone_masked": "+263 77 *** 4567"
+  },
+  "balance": {
+    "amount_minor": 124050,
+    "currency": "USD"
+  },
+  "card": {
+    "id": "card_4417",
+    "product": "Wiremit Visa",
+    "last4": "4417",
+    "expiry_month": 8,
+    "expiry_year": 2029,
+    "status": "active"
+  }
+}

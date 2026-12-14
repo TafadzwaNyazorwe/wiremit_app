@@ -10,3 +10,7 @@ I decided to test on android emulator only as l dont have a Macbook or a mac vir
 
 Kept the Google Wallet mark drawn in code as a stand-in. It must be replaced with Google's official button before release.
 
+Kept money as whole cents, because decimal numbers cause small errors.
+
+Kept sample data behind repository interfaces, so a real server can replace it without changing a screen.
+
