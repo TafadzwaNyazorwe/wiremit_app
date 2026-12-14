@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+import '../features/activity/activity_screen.dart';
+
 enum ShellTab {
   home('Home', WmIcons.home),
   cards('Cards', WmIcons.card),
@@ -30,7 +32,10 @@ class Shell extends ConsumerWidget {
       child: Scaffold(
         body: SafeArea(
           bottom: false,
-          child: Center(child: Text(tab.label, style: context.wm.text.title)),
+          child: switch (tab) {
+            ShellTab.activity => const ActivityScreen(),
+            _ => Center(child: Text(tab.label, style: context.wm.text.title)),
+          },
         ),
         bottomNavigationBar: _NavBar(
           selected: tab,

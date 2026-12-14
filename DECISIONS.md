@@ -18,3 +18,5 @@ Pale green	#EAF8EA l am going to use this on balance card, icon circles
 
 - 2026-12-14: Kept Riverpod at 2.6, the version that resolved with this Flutter release.
 
+- 2026-12-14: Kept payment rows that do not open. There is no payment details page yet.
+
