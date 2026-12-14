@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 import '../features/activity/activity_screen.dart';
+import '../features/dashboard/dashboard_screen.dart';
 
 enum ShellTab {
   home('Home', WmIcons.home),
@@ -33,6 +34,7 @@ class Shell extends ConsumerWidget {
         body: SafeArea(
           bottom: false,
           child: switch (tab) {
+            ShellTab.home => const DashboardScreen(),
             ShellTab.activity => const ActivityScreen(),
             _ => Center(child: Text(tab.label, style: context.wm.text.title)),
           },

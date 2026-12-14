@@ -20,3 +20,7 @@ Pale green	#EAF8EA l am going to use this on balance card, icon circles
 
 - 2026-12-14: Kept payment rows that do not open. There is no payment details page yet.
 
+- 2026-12-14: The wireframe says verify "to unlock your card", but the card is already active. Kept "raise your card limits" instead.
+
+- 2026-12-14: If a refresh fails, the old figures stay with a warning.
+
