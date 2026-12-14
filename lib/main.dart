@@ -15,8 +15,16 @@ class PreviewApp extends StatelessWidget {
   );
 }
 
-class PreviewPage extends StatelessWidget {
+class PreviewPage extends StatefulWidget {
   const PreviewPage({super.key});
+
+  @override
+  State<PreviewPage> createState() => _PreviewPageState();
+}
+
+class _PreviewPageState extends State<PreviewPage> {
+  bool _online = true;
+  String _filter = 'all';
 
   @override
   Widget build(BuildContext context) {
@@ -25,38 +33,43 @@ class PreviewPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(WmSpace.screen),
           children: [
-            const WmAvatar(initials: 'RM'),
-            const SizedBox(height: WmSpace.lg),
-            WmSurface(
-              child: WmAmount('USD 1,240.50', style: context.wm.text.display),
+            const WmPaymentCard(
+              holder: 'Rudo Moyo',
+              number: '\u2022\u2022\u2022\u2022 4417',
+              expiry: '08/29',
+              semanticLabel: 'Sample card',
             ),
             const SizedBox(height: WmSpace.lg),
-            const Wrap(
-              spacing: WmSpace.sm,
-              runSpacing: WmSpace.sm,
-              children: [
-                WmStatusChip(label: 'Paid', tone: WmTone.success),
-                WmStatusChip(label: 'Pending', tone: WmTone.warning),
-                WmStatusChip(label: 'Failed', tone: WmTone.error),
-              ],
+            WmSegmentedControl(
+              semanticLabel: 'Filter',
+              options: const {'all': 'All', 'in': 'Money in'},
+              selected: _filter,
+              onChanged: (value) => setState(() => _filter = value),
+            ),
+            WmSwitchRow(
+              label: 'Online payments',
+              value: _online,
+              onChanged: (value) => setState(() => _online = value),
+            ),
+            const WmListRow(
+              title: 'Tariro M.',
+              subtitle: 'Today, 08:12',
+              leading: WmAvatar(initials: 'TM'),
             ),
             const SizedBox(height: WmSpace.lg),
-            WmButton.primary(
-              label: 'Primary',
-              onPressed: () => debugPrint('Primary tapped'),
-            ),
-            const SizedBox(height: WmSpace.sm),
             WmButton.secondary(
-              label: 'Secondary',
-              onPressed: () => debugPrint('Secondary tapped'),
-            ),
-            const SizedBox(height: WmSpace.sm),
-            const WmButton.primary(label: 'Disabled', onPressed: null),
-            const SizedBox(height: WmSpace.lg),
-            Wrap(
-              spacing: WmSpace.lg,
-              runSpacing: WmSpace.lg,
-              children: [for (final icon in WmIcons.values) WmIcon(icon)],
+              label: 'Open a panel',
+              onPressed: () => showWmSheet<void>(
+                context,
+                title: 'A panel',
+                children: (context) => const [
+                  WmMessage(
+                    icon: WmIcons.bell,
+                    title: 'Hello',
+                    body: 'This slides up from the bottom.',
+                  ),
+                ],
+              ),
             ),
           ],
         ),
